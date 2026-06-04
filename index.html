@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude補講 2日目 スケジュール</title>
+<style>
+  :root{
+    --ink:#2b2118; --sub:#7a6a58; --line:#ece3d8; --bg:#faf6f0; --paper:#fff;
+    --accent:#c8633e;
+    --accent-soft:#fbeee6;
+    --code:#3b6ea5; --code-soft:#e9f1f9;
+    --cowork:#5a8a5a; --cowork-soft:#ecf5ec;
+    --learn:#b07d2b; --learn-soft:#f8f0df;
+    --rest:#8a7f9a; --rest-soft:#f1eef6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:10;
+    background:rgba(250,246,240,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); padding:10px 16px;
+    display:flex; gap:10px; align-items:center;
+  }
+  .toolbar .t{font-weight:700; font-size:14px; color:var(--sub); margin-right:auto;}
+  button{
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink);
+    padding:7px 14px; border-radius:8px; transition:.15s;
+  }
+  button:hover{border-color:var(--accent); color:var(--accent);}
+  button.primary{background:var(--accent); color:#fff; border-color:var(--accent);}
+  button.primary:hover{filter:brightness(1.06); color:#fff;}
+
+  .wrap{max-width:760px; margin:26px auto 80px; padding:0 18px;}
+
+  header.doc{text-align:center; margin-bottom:26px;}
+  .badge{
+    display:inline-block; background:var(--accent); color:#fff; font-weight:700;
+    font-size:12px; letter-spacing:.1em; padding:5px 14px; border-radius:999px;
+  }
+  h1{font-size:30px; margin:14px 0 6px; letter-spacing:.01em;}
+  .sub{color:var(--sub); font-size:14px;}
+  .legend{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;}
+  .chip{font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px;}
+  .chip.learn{background:var(--learn-soft); color:var(--learn);}
+  .chip.code{background:var(--code-soft); color:var(--code);}
+  .chip.rest{background:var(--rest-soft); color:var(--rest);}
+
+  .timeline{position:relative; margin-top:10px; padding-left:96px;}
+  .timeline::before{
+    content:""; position:absolute; left:78px; top:8px; bottom:8px;
+    width:2px; background:var(--line);
+  }
+  .slot{position:relative; margin-bottom:16px;}
+  .slot .time{
+    position:absolute; left:-96px; top:16px; width:74px; text-align:right;
+    font-size:13px; font-weight:700; color:var(--sub); line-height:1.35;
+  }
+  .slot .dot{
+    position:absolute; left:-22px; top:20px; width:14px; height:14px;
+    border-radius:50%; background:#fff; border:3px solid var(--accent); z-index:1;
+  }
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; box-shadow:0 4px 16px rgba(43,33,24,.05);
+    border-left:5px solid var(--accent);
+  }
+  .card.learn{border-left-color:var(--learn);}  .slot.learn .dot{border-color:var(--learn);}
+  .card.code{border-left-color:var(--code);}     .slot.code .dot{border-color:var(--code);}
+  .card.rest{border-left-color:var(--rest);}      .slot.rest .dot{border-color:var(--rest);}
+  .card h3{margin:0 0 4px; font-size:17px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .card p{margin:6px 0 0; font-size:14px; color:#48392c;}
+  code{padding:2px 7px; border-radius:6px; font-size:.92em; font-family:"SF Mono",Menlo,Consolas,monospace; color:#9a4a28; background:#f4ece2;}
+  .videos{margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;}
+  .vid{font-size:12px; font-weight:700; padding:3px 10px; border-radius:7px;}
+  .vid.code{background:var(--code-soft); color:var(--code);}
+  .tag{font-size:11px; font-weight:700; padding:2px 9px; border-radius:6px;}
+  .tag.learn{background:var(--learn-soft); color:var(--learn);}
+  .tag.code{background:var(--code-soft); color:var(--code);}
+  .tag.rest{background:var(--rest-soft); color:var(--rest);}
+  .note{font-size:12.5px; color:var(--sub); background:#f3eee7; border-radius:8px; padding:8px 12px; margin-top:10px;}
+  .lunch{
+    text-align:center; color:var(--sub); font-size:13px; font-weight:700;
+    background:#f3eee7; border-radius:999px; padding:6px 0; margin:6px 0 16px;
+    margin-left:-96px;
+  }
+  footer.doc{margin-top:30px; padding-top:16px; border-top:1px solid var(--line); text-align:center; font-size:12px; color:var(--sub);}
+
+  @media print{
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .wrap{margin:0; max-width:none;}
+    .card{box-shadow:none;}
+    .slot{break-inside:avoid;}
+  }
+  @media (max-width:560px){
+    .timeline{padding-left:64px;}
+    .timeline::before{left:50px;}
+    .slot .time{left:-64px; width:46px; font-size:11.5px;}
+    .slot .dot{left:-18px;}
+    .lunch{margin-left:-64px;}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="t">📅 Claude補講 2日目 スケジュール</span>
+  <button onclick="window.print()" class="primary">🖨 印刷 / PDF保存</button>
+</div>
+
+<div class="wrap">
+  <header class="doc">
+    <span class="badge">CLAUDE 補講 ・ DAY 2</span>
+    <h1>補講 2日目</h1>
+    <div class="sub">Code を動画で一気に進める日　／　まずは <code>/effort</code>・<code>/model</code> から</div>
+    <div class="legend">
+      <span class="chip code">Code</span>
+      <span class="chip rest">休憩・自由</span>
+      <span class="chip learn">まとめ</span>
+    </div>
+  </header>
+
+  <div class="timeline">
+
+    <!-- 1 -->
+    <div class="slot code">
+      <div class="time">9:00<br>–9:30</div>
+      <div class="dot"></div>
+      <div class="card code">
+        <h3>👨‍💻 Code の使いこなし① <span class="tag code">Code</span></h3>
+        <p>1日目の Code の続き。まずは2つのコマンドから。</p>
+        <p>・<code>/model</code>＝<strong>使うモデルの切替</strong>（軽くて速いモデル／じっくり考える賢いモデルを場面で使い分け）<br>
+        ・<code>/effort</code>＝<strong>がんばり度（考える深さ）の調整</strong>（サッと答える⇔じっくり考えさせる）</p>
+      </div>
+    </div>
+
+    <!-- 2 午前 -->
+    <div class="slot code">
+      <div class="time">9:30<br>–12:00</div>
+      <div class="dot"></div>
+      <div class="card code">
+        <h3>📺 午前：Code 動画 <span class="tag code">Code</span></h3>
+        <p>動画を見ながら手を動かして進める。</p>
+        <div class="videos">
+          <span class="vid code">動画 No.2</span>
+          <span class="vid code">No.3</span>
+          <span class="vid code">No.4</span>
+          <span style="font-size:12px;color:var(--sub);align-self:center;">を視聴</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lunch">🍱　お昼休み　12:00 – 13:00</div>
+
+    <!-- 3 午後 -->
+    <div class="slot code">
+      <div class="time">13:00<br>–16:00</div>
+      <div class="dot"></div>
+      <div class="card code">
+        <h3>📺 午後：Code 動画 <span class="tag code">Code</span></h3>
+        <p>No.5〜7 を <strong>3時間で</strong>進める。<strong>No.8 は宿題</strong>（持ち帰り）。</p>
+        <div class="videos">
+          <span class="vid code">動画 No.5</span>
+          <span class="vid code">No.6</span>
+          <span class="vid code">No.7</span>
+          <span style="font-size:12px;color:var(--sub);align-self:center;">を視聴　／　No.8 は宿題</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 自由 -->
+    <div class="slot rest">
+      <div class="time">16:00<br>–17:30</div>
+      <div class="dot"></div>
+      <div class="card rest">
+        <h3>🌿 自由時間 <span class="tag rest">自由</span></h3>
+        <p>各自のペースで。質問・復習・続きの制作など自由に（たっぷり1時間半）。</p>
+      </div>
+    </div>
+
+    <!-- 5 締め -->
+    <div class="slot learn">
+      <div class="time">17:30<br>–</div>
+      <div class="dot"></div>
+      <div class="card learn">
+        <h3>🎬 まとめ・締め <span class="tag learn">クロージング</span></h3>
+        <p>2日目のまとめ、振り返り、締め。</p>
+        <div class="note">📚 <strong>宿題：動画 No.8</strong> を各自で視聴（次回までに）。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="doc">
+    Claude補講 2日目 ・ 2026-06-04 作成 ・ 時間は目安 ・ 「印刷 / PDF保存」で配布できます
+  </footer>
+</div>
+</body>
+</html>
